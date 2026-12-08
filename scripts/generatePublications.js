@@ -72,7 +72,7 @@ const generatePublications = () => {
         date: data.date,
         publicationTypes: data.publication_types || [],
         abstract: content.trim() || publicationAbstracts[folder] || '',
-        pdf: data.url_pdf || `/publications/${folder}/${folder}.pdf`,
+        pdf: data.url_pdf === false ? '' : (data.url_pdf || `/publications/${folder}/${folder}.pdf`),
         poster: data.url_poster || '',
         slides: data.url_slides || '',
         code: data.url_code || '',
